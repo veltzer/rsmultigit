@@ -548,6 +548,10 @@ pub enum GhWhat {
     Artifacts,
     /// Print the conclusion of the most recent workflow run
     LastWorkflowState,
+    /// Print only the repos whose CI/CD is failing (a failed check suite
+    /// on the head of the default branch), with what failed. GraphQL,
+    /// batched across repos: fast
+    RunsShowFailingGql,
     /// Sync GitHub description, topics and feature policy (wiki off,
     /// issues on, projects off) from config/project.lua, printing only
     /// what differs
@@ -1097,6 +1101,7 @@ mod tests {
             "prune-ci-gql-batch",
             "artifacts",
             "last-workflow-state",
+            "runs-show-failing-gql",
             "sync-metadata",
         ] {
             assert!(help.contains(name), "gh help should list `{name}`: {help}");
@@ -1387,6 +1392,7 @@ mod tests {
             "prune-ci-gql-batch",
             "artifacts",
             "last-workflow-state",
+            "runs-show-failing-gql",
             "sync-metadata",
         ];
         for what in gh_whats {
@@ -1819,6 +1825,7 @@ mod tests {
             GhWhat::PruneCiGqlBatch,
             GhWhat::Artifacts,
             GhWhat::LastWorkflowState,
+            GhWhat::RunsShowFailingGql,
         ] {
             assert!(!what.takes_dry_run(), "{what:?} should not take --dry-run");
         }

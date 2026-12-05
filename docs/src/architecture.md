@@ -31,6 +31,7 @@ src/
     run.rs             Arbitrary command execution
     gh.rs              The gh / gh-single commands (prune, artifacts, sync-metadata, ...)
     gh_batch.rs        prune-ci-gql-batch: the fleet-wide, batched prune
+    gh_failing.rs      runs-show-failing-gql: the repos with failing CI/CD, batched
     project_lua.rs     Parser for the fleet's config/project.lua files
     uv.rs, cargo.rs, rust.rs   Tooling passthrough
     <one file per git operation>  pull, push, fetch, clean, diff, log, grep, ...

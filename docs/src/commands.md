@@ -873,6 +873,41 @@ rsmultigit gh last-workflow-state                    # One line per repo
 rsmultigit --terse gh last-workflow-state            # Just the repo names
 ```
 
+It asks GitHub once per repository, so it is slow on a large fleet. To find
+what is broken, use `gh runs-show-failing-gql` instead.
+
+### `rsmultigit gh runs-show-failing-gql`
+
+Print only the repositories whose CI/CD is failing, with a line per failure
+naming the workflow, how it ended and the run's URL:
+
+```text
+[myrepo]
+CI: failure https://github.com/me/myrepo/actions/runs/123
+```
+
+A repository is failing when the head commit of its default branch carries
+a check suite (every workflow run is one) that ended in `failure`,
+`timed_out` or `startup_failure`. A cancelled or skipped run is not a
+failure, and neither is one still in progress. A data command: repositories
+with nothing failing print nothing, so a healthy fleet prints nothing at all.
+
+It is fast because it goes through the GraphQL API, 20 repositories per
+query, rather than making a REST request per repository as
+`gh last-workflow-state` does. It also answers a slightly different
+question: `last-workflow-state` looks at the single most recent run in the
+repository, on any branch, while this looks at every workflow that ran on
+the current head of the default branch.
+
+Every repository is asked before anything is printed, so an error (a
+repository GitHub cannot find, say) is reported under its repository
+without stopping the others, with or without `--no-stop`.
+
+```bash
+rsmultigit gh runs-show-failing-gql                  # What is broken, and where
+rsmultigit --terse gh runs-show-failing-gql          # Just the repo names
+```
+
 ### `rsmultigit gh sync-metadata [--dry-run]`
 
 Sync each repository's GitHub metadata from its `config/project.lua`,

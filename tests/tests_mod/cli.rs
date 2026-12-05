@@ -61,6 +61,7 @@ fn bare_gh_lists_its_operations_with_descriptions() {
         "prune-ci-gql-batch",
         "artifacts",
         "last-workflow-state",
+        "runs-show-failing-gql",
         "sync-metadata",
     ] {
         assert!(

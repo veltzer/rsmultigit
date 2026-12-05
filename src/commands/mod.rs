@@ -17,6 +17,7 @@ pub mod fetch;
 pub mod gc;
 pub mod gh;
 pub mod gh_batch;
+pub mod gh_failing;
 pub mod grep;
 pub mod interactive;
 pub mod last_tag;

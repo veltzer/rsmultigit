@@ -130,6 +130,11 @@ fn run_gh_command(
         GhWhat::LastWorkflowState => {
             runner::print_if_data(config, projects, commands::gh::last_workflow_state)
         }
+        GhWhat::RunsShowFailingGql => {
+            // Fleet-level, like prune-ci-gql-batch: one query covers
+            // many repos, and it prints through the runner itself.
+            commands::gh_failing::runs_show_failing_gql(config, projects)
+        }
         GhWhat::SyncMetadata => {
             // A data runner, although it writes to GitHub: the point of
             // the command is to print only the repos where something
