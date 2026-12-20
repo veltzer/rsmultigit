@@ -876,6 +876,19 @@ rsmultigit --terse gh last-workflow-state            # Just the repo names
 It asks GitHub once per repository, so it is slow on a large fleet. To find
 what is broken, use `gh runs-show-failing-gql` instead.
 
+### `rsmultigit gh show-visibility`
+
+Print each repository's visibility on GitHub: `public`, `private` or
+`internal` (an organization-only repository). A data command: repositories
+without a github.com remote print nothing.
+
+```bash
+rsmultigit gh show-visibility                        # One line per repo
+rsmultigit gh show-visibility | grep -B1 private     # Which repos are private?
+```
+
+It asks GitHub once per repository, as `gh last-workflow-state` does.
+
 ### `rsmultigit gh runs-show-failing-gql`
 
 Print only the repositories whose CI/CD is failing, with a line per failure

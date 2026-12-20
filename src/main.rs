@@ -130,6 +130,9 @@ fn run_gh_command(
         GhWhat::LastWorkflowState => {
             runner::print_if_data(config, projects, commands::gh::last_workflow_state)
         }
+        GhWhat::ShowVisibility => {
+            runner::print_if_data(config, projects, commands::gh::show_visibility)
+        }
         GhWhat::RunsShowFailingGql => {
             // Fleet-level, like prune-ci-gql-batch: one query covers
             // many repos, and it prints through the runner itself.

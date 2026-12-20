@@ -951,6 +951,38 @@ fn workflow_state(run: &WorkflowRun) -> Option<String> {
         .map(String::from)
 }
 
+// ── show-visibility ────────────────────────────────────────────────────
+
+#[derive(Deserialize)]
+struct RepoVisibility {
+    /// `public`, `private` or `internal`.
+    visibility: Option<String>,
+    private: bool,
+}
+
+/// GitHub's `visibility` field when it is there; the older `private`
+/// flag stands in when it is not.
+fn visibility_of(info: &RepoVisibility) -> String {
+    info.visibility
+        .as_deref()
+        .filter(|v| !v.is_empty())
+        .map_or_else(
+            || if info.private { "private" } else { "public" }.to_string(),
+            String::from,
+        )
+}
+
+/// The repository's visibility on GitHub (`public`, `private` or
+/// `internal`). None when the repo has no github.com remote.
+pub fn show_visibility(project: &Utf8Path) -> Result<Option<String>> {
+    let Some(repo) = github_repo_id(project)? else {
+        return Ok(None);
+    };
+    let gh = github()?;
+    let info: RepoVisibility = gh.block_on(gh.get(&format!("/repos/{}", repo.slug())))?;
+    Ok(Some(visibility_of(&info)))
+}
+
 // ── open-site ──────────────────────────────────────────────────────────
 
 #[derive(Deserialize)]
@@ -1404,6 +1436,21 @@ mod tests {
                 "  workflow runs: 0 found, 0 deleted, 0 failed",
             ]
         );
+    }
+
+    // ── show-visibility ──
+
+    #[test]
+    fn visibility_prefers_the_visibility_field() {
+        for (json, want) in [
+            (r#"{"visibility":"internal","private":true}"#, "internal"),
+            (r#"{"visibility":"public","private":false}"#, "public"),
+            (r#"{"private":true}"#, "private"),
+            (r#"{"visibility":"","private":false}"#, "public"),
+        ] {
+            let info: RepoVisibility = serde_json::from_str(json).unwrap();
+            assert_eq!(visibility_of(&info), want, "{json}");
+        }
     }
 
     // ── artifacts / last-workflow-state ──

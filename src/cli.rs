@@ -548,6 +548,9 @@ pub enum GhWhat {
     Artifacts,
     /// Print the conclusion of the most recent workflow run
     LastWorkflowState,
+    /// Print the visibility of the repo on GitHub (public, private or
+    /// internal)
+    ShowVisibility,
     /// Print only the repos whose CI/CD is failing (a failed check suite
     /// on the head of the default branch), with what failed. GraphQL,
     /// batched across repos: fast
@@ -1101,6 +1104,7 @@ mod tests {
             "prune-ci-gql-batch",
             "artifacts",
             "last-workflow-state",
+            "show-visibility",
             "runs-show-failing-gql",
             "sync-metadata",
         ] {
@@ -1392,6 +1396,7 @@ mod tests {
             "prune-ci-gql-batch",
             "artifacts",
             "last-workflow-state",
+            "show-visibility",
             "runs-show-failing-gql",
             "sync-metadata",
         ];
@@ -1825,6 +1830,7 @@ mod tests {
             GhWhat::PruneCiGqlBatch,
             GhWhat::Artifacts,
             GhWhat::LastWorkflowState,
+            GhWhat::ShowVisibility,
             GhWhat::RunsShowFailingGql,
         ] {
             assert!(!what.takes_dry_run(), "{what:?} should not take --dry-run");
