@@ -29,9 +29,8 @@ fn github_remotes(project: &Utf8Path) -> Result<(git2::Repository, Vec<(String, 
         .with_context(|| format!("failed to list remotes for {project}"))?;
     let mut found = Vec::new();
     for name in &names {
-        // Err is a non-UTF-8 remote name, Ok(None) a null entry: neither can
-        // be looked up, so skip both.
-        let Ok(Some(name)) = name else {
+        // Err is a non-UTF-8 remote name, which cannot be looked up: skip it.
+        let Ok(name) = name else {
             continue;
         };
         if let Ok(remote) = repo.find_remote(name)

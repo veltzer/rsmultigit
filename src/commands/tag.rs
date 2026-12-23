@@ -9,10 +9,10 @@ use crate::subprocess_utils::{capture_output, check_call, out_line};
 fn local_tags(project: &Utf8Path) -> Result<Vec<String>> {
     let repo = open_repo(project)?;
     let tags = repo.tag_names(None)?;
-    // Names that are not valid UTF-8 come back as None and are left out.
+    // Names that are not valid UTF-8 come back as Err and are left out.
     let mut names: Vec<String> = tags
         .iter()
-        .filter_map(|name| name.ok().flatten().map(String::from))
+        .filter_map(|name| name.ok().map(String::from))
         .collect();
     names.sort();
     Ok(names)
